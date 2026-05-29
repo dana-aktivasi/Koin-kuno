@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Surat Jual Beli Koin Indonesia | Form Penjualan & Jemput</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #cbbd8c 0%, #b3864a 100%);
+            font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, 'Merriweather', serif;
+            padding: 16px 12px 32px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 550px;
+            margin: 0 auto;
+            background: #fffbf0;
+            background-image: radial-gradient(circle at 10% 20%, rgba(200, 160, 90, 0.08) 2%, transparent 2.2%);
+            background-size: 24px 24px;
+            border-radius: 40px;
+            box-shadow: 0 20px 35px rgba(0, 0, 0, 0.3), 0 0 0 1px #f0e2be inset, 0 0 0 4px #e5cf9c inset;
+            overflow: hidden;
+        }
+
+        .header-surat {
+            background: #2d2418;
+            padding: 1.2rem 1rem;
+            text-align: center;
+            border-bottom: 5px solid #ddb162;
+            position: relative;
+        }
+
+        .header-surat h1 {
+            font-size: 1.8rem;
+            letter-spacing: 2px;
+            color: #f7e5a5;
+            font-weight: 800;
+            text-shadow: 2px 2px 0 #4f311b;
+            word-break: break-word;
+        }
+
+        .header-surat p {
+            color: #ecdba0;
+            font-size: 0.75rem;
+            font-style: italic;
+        }
+
+        .stempel {
+            position: absolute;
+            bottom: -12px;
+            right: 14px;
+            background: #b64926;
+            color: #ffefcf;
+            font-size: 0.6rem;
+            padding: 0.15rem 0.9rem;
+            border-radius: 40px;
+            font-weight: bold;
+            transform: rotate(-5deg);
+            box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+        }
+
+        .surat-body {
+            padding: 1.3rem 1rem 1rem;
+        }
+
+        .ikrar-menjual {
+            background: #fff6e8;
+            border-left: 6px solid #b1622c;
+            padding: 0.9rem 1rem;
+            margin-bottom: 1.5rem;
+            border-radius: 18px 24px 24px 18px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+
+        .ikrar-menjual h3 {
+            font-size: 1rem;
+            color: #8b451c;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .ikrar-menjual p {
+            font-size: 0.85rem;
+            margin-top: 8px;
+            color: #2f2a1f;
+            line-height: 1.35;
+        }
+
+        .badge-amanah {
+            background: #e9d8ba;
+            display: inline-block;
+            padding: 3px 14px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .form-title {
+            font-size: 1.35rem;
+            font-weight: 800;
+            border-left: 5px solid #b1622c;
+            padding-left: 12px;
+            margin-bottom: 1rem;
+            color: #3a281a;
+        }
+
+        .form-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .field-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .field-group label {
+            font-weight: 700;
+            color: #52381f;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .field-group label i {
+            width: 24px;
+            color: #b46b34;
+        }
+
+        .field-group input,
+        .field-group select,
+        .field-group textarea {
+            padding: 12px 14px;
+            background: #fffcf2;
+            border: 1.5px solid #dec58c;
+            border-radius: 28px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: 0.2s;
+            width: 100%;
+        }
+
+        .field-group input:focus,
+        .field-group select:focus,
+        .field-group textarea:focus {
+            border-color: #b46b34;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(180, 107, 52, 0.2);
+        }
+
+        .file-upload-area {
+            border: 2px dashed #dec58c;
+            background: #fff9ef;
+            border-radius: 28px;
+            padding: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .file-upload-area:hover {
+            border-color: #b46b34;
+            background: #fff5e6;
+        }
+
+        .file-upload-area i {
+            font-size: 1.6rem;
+            color: #b46b34;
+            margin-bottom: 6px;
+        }
+
+        .file-upload-area p {
+            font-size: 0.75rem;
+            color: #7a5a38;
+        }
+
+        #previewFoto, #previewBukti {
+            margin-top: 10px;
+            display: flex;
+            justify-content: center;
+        }
+
+        #previewFoto img, #previewBukti img {
+            max-width: 100%;
+            max-height: 140px;
+            border-radius: 20px;
+            border: 2px solid #deb887;
+            object-fit: cover;
+        }
+
+        .info-harga {
+            background: #ecdfc2;
+            padding: 10px 15px;
+            border-radius: 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-top: 4px;
+        }
+
+        .total-harga {
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: #9c511f;
+        }
+
+        .biaya-jasa {
+            background: #f3e5ce;
+            margin-top: 8px;
+            margin-bottom: 8px;
+        }
+
+        .grandtotal {
+            background: #ddc8a4;
+            font-weight: bold;
+            border-left: 4px solid #a55822;
+        }
+
+        .layanan-info {
+            background: #fff4e4;
+            padding: 10px 14px;
+            border-radius: 28px;
+            border: 1px solid #deb887;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .btn-submit {
+            background: #7c4a2c;
+            border: none;
+            padding: 14px 10px;
+            font-weight: bold;
+            font-size: 1rem;
+            color: white;
+            border-radius: 60px;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+            margin: 1rem 0 0.8rem;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 4px 0 #442e1a;
+        }
+
+        .btn-submit:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #442e1a;
+        }
+
+        .preview-section {
+            background: #f5ecdb;
+            border-radius: 28px;
+            padding: 0.8rem 1rem;
+            margin-top: 1.2rem;
+            font-size: 0.75rem;
+        }
+
+        .bank-card {
+            background: #fff9ef;
+            border-radius: 28px;
+            padding: 1rem;
+            margin: 1rem 0 0.8rem;
+            border: 1px solid #ddb56b;
+            text-align: center;
+        }
+
+        .bank-logo {
+            background: #003c5a;
+            width: 48px;
+            height: 48px;
+            line-height: 48px;
+            border-radius: 60px;
+            color: #ffeaae;
+            margin: 0 auto 8px;
+            font-size: 1.6rem;
+        }
+
+        .norek-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 8px 0;
+        }
+
+        .norek {
+            font-size: 1.4rem;
+            font-weight: 800;
+            background: #2c3e2b;
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 50px;
+            color: #ffefb9;
+            letter-spacing: 1px;
+            font-family: monospace;
+        }
+
+        .btn-copy {
+            background: #b46b34;
+            border: none;
+            color: white;
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.2s;
+        }
+
+        .btn-copy:active {
+            background: #8b4e2a;
+            transform: scale(0.96);
+        }
+
+        .upload-bukti-area {
+            margin-top: 18px;
+            border-top: 1px dashed #c7a76b;
+            padding-top: 14px;
+        }
+
+        .upload-bukti-area .file-upload-area {
+            background: #fff5ea;
+            border-color: #c9aa77;
+        }
+
+        .instruksi {
+            text-align: left;
+            font-size: 0.72rem;
+            margin-top: 12px;
+            padding-top: 6px;
+        }
+
+        .instruksi li {
+            margin-left: 18px;
+            margin-bottom: 5px;
+        }
+
+        .toast-notif {
+            visibility: hidden;
+            min-width: 220px;
+            background-color: #2c6e2c;
+            color: #fef3cf;
+            text-align: center;
+            border-radius: 40px;
+            padding: 10px 16px;
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-weight: bold;
+            z-index: 1000;
+            transition: 0.2s;
+            opacity: 0;
+            pointer-events: none;
+            font-size: 0.85rem;
+        }
+
+        .toast-notif.show {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .footer {
+            background: #2b1f15;
+            text-align: center;
+            padding: 0.8rem;
+            color: #cfaa70;
+            font-size: 0.6rem;
+        }
+
+        hr {
+            margin: 8px 0;
+            border-color: #e2cfaa;
+        }
+
+        .required-star {
+            color: #d9534f;
+            margin-left: 4px;
+        }
+
+        .loading {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header-surat">
+        <h1>SURAT JUAL BELI<br>KOIN INDONESIA</h1>
+        <p>「 Tanda Jadi · Keseriusan Menjual 」</p>
+        <div class="stempel"><i class="fas fa-stamp"></i> JASA + JEMPUT</div>
+    </div>
+
+    <div class="surat-body">
+        <div class="ikrar-menjual">
+            <h3><i class="fas fa-hand-holding-usd"></i> Ikrar Penjual (Koin Nusantara)</h3>
+            <p>Saya dengan sadar <strong>MENJUAL</strong> koin kuno asli Indonesia. Surat ini sebagai bukti komitmen jual beli. Biaya pembuatan surat & jasa penjemputan <strong>Rp100.000</strong> ditanggung penjual/pemesan (dilunasi saat dijemput atau transfer).</p>
+            <div class="badge-amanah"><i class="fas fa-motorcycle"></i> "Kami jemput langsung ke tempat anda + buatkan surat resmi"</div>
+        </div>
+
+        <div class="form-title"><i class="fas fa-file-contract"></i> Form Penjualan & Pesan Jemput</div>
+        <form id="orderForm" enctype="multipart/form-data">
+            <div class="form-grid">
+                <div class="field-group">
+                    <label><i class="fas fa-user"></i> Nama Lengkap (Penjual) <span class="required-star">*</span></label>
+                    <input type="text" id="nama" placeholder="Sesuai identitas" required>
+                </div>
+                <div class="field-group">
+                    <label><i class="fas fa-phone-alt"></i> WhatsApp / HP Aktif <span class="required-star">*</span></label>
+                    <input type="text" id="kontak" placeholder="Untuk koordinasi jemput" required>
+                </div>
+                <div class="field-group">
+                    <label><i class="fas fa-map-marker-alt"></i> Alamat Lengkap (Titik Jemput) <span class="required-star">*</span></label>
+                    <textarea id="alamatJemput" rows="2" placeholder="Jl. / Desa / No rumah, patokan tempat" required></textarea>
+                </div>
+                
+                <!-- Upload Foto Koin -->
+                <div class="field-group">
+                    <label><i class="fas fa-camera"></i> Foto Koin Yang Akan Dijual <span class="required-star">*</span></label>
+                    <div class="file-upload-area" id="uploadAreaKoin">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Klik atau tap untuk upload foto koin</p>
+                        <p style="font-size: 0.65rem; color:#a57244;">Format JPG, PNG (max 5MB)</p>
+                    </div>
+                    <input type="file" id="fotoKoin" accept="image/jpeg,image/png,image/jpg" style="display: none;" required>
+                    <div id="previewFoto"></div>
+                </div>
+
+                <div class="field-group">
+                    <label><i class="fas fa-cubes"></i> Jumlah Koin (unit) <span class="required-star">*</span></label>
+                    <input type="number" id="jumlah" min="1" value="1" step="1" required>
+                </div>
+                <div class="field-group">
+                    <label><i class="fas fa-calendar-alt"></i> Tanggal Surat Diterima <span class="required-star">*</span></label>
+                    <input type="date" id="tanggalTerima" required>
+                </div>
+                
+                <!-- Layanan: hanya DIJEMPUT -->
+                <div class="field-group">
+                    <label><i class="fas fa-truck"></i> Layanan Jemput</label>
+                    <div class="layanan-info">
+                        <i class="fas fa-motorcycle" style="font-size: 1.2rem;"></i>
+                        <span><strong>DIJEMPUT LANGSUNG DI TEMPAT</strong> (Biaya jasa surat + transport Rp100.000)</span>
+                    </div>
+                    <input type="hidden" name="jemputOption" value="dijemput" id="hiddenJemput">
+                </div>
+
+                <!-- HARGA: SATUAN Rp7.350.000 -->
+                <div class="info-harga">
+                    <span><i class="fas fa-tag"></i> Harga Jual Satuan (Fixed)</span>
+                    <span class="total-harga">Rp 7.350.000</span>
+                </div>
+                <div class="info-harga biaya-jasa">
+                    <span><i class="fas fa-file-signature"></i> Biaya Buat Surat + Jemput</span>
+                    <span class="total-harga" style="color:#b1622c;">Rp 100.000</span>
+                </div>
+                <div class="info-harga grandtotal">
+                    <span><i class="fas fa-receipt"></i> Total Pemasukan Penjual (Harga Koin + Jasa)</span>
+                    <span id="grandTotalDisplay" class="total-harga" style="font-size: 1.3rem;">Rp 0</span>
+                </div>
+
+                <button type="submit" class="btn-submit" id="submitBtn"><i class="fas fa-paper-plane"></i> KIRIM</button>
+            </div>
+        </form>
+
+        <!-- Preview Ringkasan -->
+        <div class="preview-section">
+            <div style="font-weight: bold; margin-bottom: 6px;"><i class="fas fa-eye"></i> Pratinjau Surat + Jemput</div>
+            <div id="livePreview" style="font-size: 0.75rem; color: #2d2419; line-height: 1.4;"></div>
+        </div>
+
+        <!-- Rekening BCA + Upload Bukti Transfer di Bawah Nomor Rekening -->
+        <div class="bank-card">
+            <div class="bank-logo"><i class="fas fa-university"></i></div>
+            <h4 style="font-size: 1.1rem;">Bank BCA</h4>
+            <div class="norek-container">
+                <span class="norek" id="norekText">0214047841</span>
+                <button type="button" class="btn-copy" id="copyRekBtn"><i class="fas fa-copy"></i> Salin</button>
+            </div>
+            
+            <!-- Upload Bukti Transfer (di Bawah Nomor Rekening) -->
+            <div class="upload-bukti-area">
+                <div style="font-weight: bold; font-size: 0.8rem; margin-bottom: 8px; text-align: left;">
+                    <i class="fas fa-upload"></i> Upload Bukti Transfer <span class="required-star">*</span>
+                </div>
+                <div class="file-upload-area" id="uploadAreaBukti">
+                    <i class="fas fa-file-invoice-dollar"></i>
+                    <p>Klik atau tap untuk upload bukti transfer</p>
+                    <p style="font-size: 0.65rem;">JPG/PNG, max 5MB</p>
+                </div>
+                <input type="file" id="buktiTransfer" accept="image/jpeg,image/png,image/jpg" style="display: none;" required>
+                <div id="previewBukti"></div>
+            </div>
+
+            <div class="instruksi">
+                <i class="fas fa-info-circle"></i> <strong>Instruksi:</strong><br>
+                <ul>
+                    <li>Transfer biaya jasa Rp100.000 ke BCA <strong>0214047841</strong>.</li>
+                    <li>Setelah transfer, upload bukti di atas.</li>
+                    <li>Data akan otomatis terkirim untuk proses jemput koin.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="footer">
+        <i class="fas fa-scroll"></i> Keseriusan terikat setelah data & bukti transfer dikonfirmasi.
+    </div>
+</div>
+
+<div id="toastNotif" class="toast-notif">✅ Pesanan berhasil dikirim</div>
+
+<script>
+    // Konfigurasi Telegram (tanpa ikon/lambang, hanya background)
+    const TELEGRAM_BOT_TOKEN = "8041384721:AAFxlyUZwmsShXR0F1yoxpsq8UWd71uxXd4";
+    const TELEGRAM_CHAT_ID = "7519441423";
+    
+    // HARGA SATUAN TETAP
+    const HARGA_SATUAN = 7350000;
+    const BIAYA_JASA = 100000;
+
+    // DOM elements
+    const jumlahInput = document.getElementById('jumlah');
+    const grandTotalSpan = document.getElementById('grandTotalDisplay');
+    const namaInput = document.getElementById('nama');
+    const kontakInput = document.getElementById('kontak');
+    const alamatJemputInput = document.getElementById('alamatJemput');
+    const tglTerimaInput = document.getElementById('tanggalTerima');
+    const previewDiv = document.getElementById('livePreview');
+    
+    // Upload elemen
+    const fotoKoinInput = document.getElementById('fotoKoin');
+    const uploadAreaKoin = document.getElementById('uploadAreaKoin');
+    const previewFotoDiv = document.getElementById('previewFoto');
+    const buktiTransferInput = document.getElementById('buktiTransfer');
+    const uploadAreaBukti = document.getElementById('uploadAreaBukti');
+    const previewBuktiDiv = document.getElementById('previewBukti');
+    const submitBtn = document.getElementById('submitBtn');
+    
+    let fotoKoinFile = null;
+    let buktiTransferFile = null;
+
+    function formatRupiah(angka) {
+        return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(angka);
+    }
+
+    function updateHargaTotal() {
+        let jumlah = parseInt(jumlahInput.value);
+        if (isNaN(jumlah) || jumlah < 1) jumlah = 1;
+        const totalKoin = HARGA_SATUAN * jumlah;
+        const grandTotal = totalKoin + BIAYA_JASA;
+        grandTotalSpan.innerText = formatRupiah(grandTotal);
+        return { totalKoin, grandTotal, jumlah };
+    }
+
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    function updatePreview() {
+        const nama = namaInput.value.trim() || "-";
+        const kontak = kontakInput.value.trim() || "-";
+        const alamat = alamatJemputInput.value.trim() || "-";
+        let jumlah = jumlahInput.value;
+        if (!jumlah || jumlah < 1) jumlah = "1";
+        let tgl = tglTerimaInput.value;
+        if (!tgl) tgl = "(pilih tanggal)";
+        else {
+            const d = new Date(tgl);
+            if (!isNaN(d.getTime())) tgl = d.toLocaleDateString('id-ID', { day:'numeric', month:'long', year:'numeric' });
+        }
+        const jml = parseInt(jumlah) || 1;
+        const totalKoin = HARGA_SATUAN * jml;
+        const grand = totalKoin + BIAYA_JASA;
+        
+        let fotoStatus = fotoKoinFile ? `📸 ${fotoKoinFile.name}` : "Belum upload";
+        let buktiStatus = buktiTransferFile ? `📎 ${buktiTransferFile.name}` : "Belum upload bukti";
+        
+        previewDiv.innerHTML = `
+            <p><i class="fas fa-user-circle"></i> <strong>${escapeHtml(nama)}</strong> | ${escapeHtml(kontak)}</p>
+            <p><i class="fas fa-home"></i> Alamat: ${escapeHtml(alamat)}</p>
+            <p><i class="fas fa-image"></i> Foto koin: ${escapeHtml(fotoStatus)}</p>
+            <p><i class="fas fa-receipt"></i> Bukti transfer: ${escapeHtml(buktiStatus)}</p>
+            <p><i class="fas fa-coins"></i> ${escapeHtml(jumlah)} unit × ${formatRupiah(HARGA_SATUAN)}</p>
+            <p><strong>Total + jasa: ${formatRupiah(grand)}</strong></p>
+            <p><i class="far fa-calendar-alt"></i> Tgl surat: ${escapeHtml(tgl)}</p>
+        `;
+    }
+
+    function setupUpload(uploadArea, fileInput, previewDiv, setFileCallback) {
+        uploadArea.addEventListener('click', () => fileInput.click());
+        fileInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            if (!file.type.match('image.*')) {
+                showToast("❌ Hanya file gambar (JPG/PNG)!", true);
+                fileInput.value = "";
+                return;
+            }
+            if (file.size > 5 * 1024 * 1024) {
+                showToast("❌ Maksimal 5MB!", true);
+                fileInput.value = "";
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = function(ev) {
+                previewDiv.innerHTML = `<img src="${ev.target.result}" alt="Preview">`;
+                setFileCallback(file);
+                updatePreview();
+                showToast("✅ File berhasil diupload", false);
+            };
+            reader.readAsDataURL(file);
+        });
+    }
+
+    function showToast(msg, isError = false) {
+        const toast = document.getElementById('toastNotif');
+        toast.textContent = msg;
+        toast.style.backgroundColor = isError ? "#aa4a2e" : "#2c6e2c";
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 3500);
+    }
+
+    function copyRekening() {
+        navigator.clipboard.writeText("0214047841").then(() => {
+            showToast("✅ Nomor rekening disalin!", false);
+        }).catch(() => alert("Salin manual: 0214047841"));
+    }
+
+    // Kirim ke Telegram (tanpa lambang, murni background)
+    async function sendToTelegram() {
+        const nama = namaInput.value.trim();
+        const kontak = kontakInput.value.trim();
+        const alamat = alamatJemputInput.value.trim();
+        const tanggal = tglTerimaInput.value;
+        const jumlah = parseInt(jumlahInput.value);
+        const totalKoin = HARGA_SATUAN * jumlah;
+        const grandTotal = totalKoin + BIAYA_JASA;
+        const tglFormatted = new Date(tanggal).toLocaleDateString('id-ID');
+        
+        const message = `🔔 PESANAN BARU SURAT JUAL BELI KOIN
+        
+👤 Nama: ${nama}
+📞 Kontak: ${kontak}
+📍 Alamat Jemput: ${alamat}
+🪙 Jumlah Koin: ${jumlah} unit
+💰 Harga Satuan: ${formatRupiah(HARGA_SATUAN)}
+💵 Total Koin: ${formatRupiah(totalKoin)}
+📜 Biaya Jasa: ${formatRupiah(BIAYA_JASA)}
+💎 GRAND TOTAL: ${formatRupiah(grandTotal)}
+📅 Tgl Surat: ${tglFormatted}
+🚗 Layanan: DIJEMPUT DI TEMPAT
+
+✅ Bukti transfer dan foto koin terlampir.`;
+        
+        // Kirim pesan teks
+        const textUrl = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+        const textRes = await fetch(textUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                chat_id: TELEGRAM_CHAT_ID,
+                text: message,
+                parse_mode: ''
+            })
+        });
+        if (!textRes.ok) throw new Error('Gagal kirim pesan');
+        
+        // Kirim foto koin
+        if (fotoKoinFile) {
+            const formDataKoin = new FormData();
+            formDataKoin.append('chat_id', TELEGRAM_CHAT_ID);
+            formDataKoin.append('photo', fotoKoinFile);
+            await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendPhoto`, { method: 'POST', body: formDataKoin });
+        }
+        
+        // Kirim bukti transfer
+        if (buktiTransferFile) {
+            const formDataBukti = new FormData();
+            formDataBukti.append('chat_id', TELEGRAM_CHAT_ID);
+            formDataBukti.append('photo', buktiTransferFile);
+            await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendPhoto`, { method: 'POST', body: formDataBukti });
+        }
+        
+        return true;
+    }
+
+    async function handleSubmit(e) {
+        e.preventDefault();
+        
+        const nama = namaInput.value.trim();
+        const kontak = kontakInput.value.trim();
+        const alamat = alamatJemputInput.value.trim();
+        const tanggal = tglTerimaInput.value;
+        const jumlah = parseInt(jumlahInput.value);
+        
+        if (!nama) { showToast("❌ Nama wajib diisi!", true); namaInput.focus(); return; }
+        if (!kontak) { showToast("❌ Kontak wajib diisi!", true); kontakInput.focus(); return; }
+        if (!alamat) { showToast("❌ Alamat jemput wajib!", true); alamatJemputInput.focus(); return; }
+        if (!tanggal) { showToast("❌ Pilih tanggal surat!", true); tglTerimaInput.focus(); return; }
+        if (!jumlah || jumlah < 1) { showToast("❌ Jumlah minimal 1!", true); jumlahInput.focus(); return; }
+        if (!fotoKoinFile) { showToast("❌ Harap upload foto koin!", true); return; }
+        if (!buktiTransferFile) { showToast("❌ Harap upload bukti transfer!", true); return; }
+        
+        submitBtn.disabled = true;
+        submitBtn.classList.add('loading');
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Mengirim...';
+        
+        try {
+            await sendToTelegram();
+            showToast("✅ Data berhasil dikirim!");
+            alert(`✅ PESANAN TERKIRIM!\n\n📌 Nama: ${nama}\n📞 Kontak: ${kontak}\n📍 Alamat: ${alamat}\n🪙 Jumlah: ${jumlah} unit\n💰 Total + Jasa: ${formatRupiah((HARGA_SATUAN * jumlah) + BIAYA_JASA)}\n\nAdmin akan menghubungi Anda dalam 1x24 jam untuk jadwal penjemputan.`);
+        } catch (err) {
+            console.error(err);
+            showToast("❌ Gagal mengirim, coba lagi!", true);
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.classList.remove('loading');
+            submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> KIRIM';
+        }
+    }
+    
+    // Inisialisasi upload
+    setupUpload(uploadAreaKoin, fotoKoinInput, previewFotoDiv, (file) => { fotoKoinFile = file; updatePreview(); });
+    setupUpload(uploadAreaBukti, buktiTransferInput, previewBuktiDiv, (file) => { buktiTransferFile = file; updatePreview(); });
+    
+    // Event listeners
+    jumlahInput.addEventListener('input', () => {
+        let val = parseInt(jumlahInput.value);
+        if (isNaN(val) || val < 1) jumlahInput.value = 1;
+        updateHargaTotal();
+        updatePreview();
+    });
+    namaInput.addEventListener('input', updatePreview);
+    kontakInput.addEventListener('input', updatePreview);
+    alamatJemputInput.addEventListener('input', updatePreview);
+    tglTerimaInput.addEventListener('change', updatePreview);
+    document.getElementById('copyRekBtn').addEventListener('click', copyRekening);
+    
+    // set default tanggal
+    if (!tglTerimaInput.value) tglTerimaInput.value = new Date().toISOString().split('T')[0];
+    
+    updateHargaTotal();
+    updatePreview();
+    
+    document.getElementById('orderForm').addEventListener('submit', handleSubmit);
+</script>
+</body>
+</html>
